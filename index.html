@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo Quebra-Barreiras | Fábio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Rajdhani:wght@500;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #141414;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent-red: #c92a2a;
+            --accent-gold: #ffd700;
+            --accent-gold-dim: #b8860b;
+            --border-radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(180deg, #000000 0%, #1a1a1a 100%);
+            border-bottom: 3px solid var(--accent-red);
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        }
+
+        .top-quote {
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--accent-gold);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(201, 42, 42, 0.5);
+        }
+
+        .subtitle {
+            color: var(--accent-red);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* --- Main Content --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .intro {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--accent-gold);
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro strong {
+            color: var(--accent-gold);
+        }
+
+        /* --- Challenges Grid --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-gold-dim);
+            transition: background 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border-color: var(--accent-gold);
+        }
+
+        .card:hover::before {
+            background: var(--accent-gold);
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        .icon-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: #222;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent-red);
+            margin-right: 1rem;
+            border: 2px solid #333;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .hack-type {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .card li {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .card li strong {
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .anchor-phrase {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(201, 42, 42, 0.1);
+            border: 1px dashed var(--accent-red);
+            color: var(--accent-red);
+            text-align: center;
+            font-weight: bold;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* --- Footer / Oath --- */
+        .oath-section {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(0deg, #000 0%, #1a1a1a 100%);
+            border-top: 1px solid #333;
+        }
+
+        .oath-text {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn-action {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(201, 42, 42, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-action:hover {
+            background: #a01e1e;
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(201, 42, 42, 0.7);
+        }
+
+        .btn-action.active {
+            background: #1e8a1e;
+            box-shadow: 0 0 15px rgba(30, 138, 30, 0.4);
+        }
+
+        .notification-info {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .report-list {
+            text-align: left;
+            max-width: 400px;
+            margin: 2rem auto;
+            background: #111;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        
+        .report-list li {
+            margin-bottom: 0.5rem;
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .report-list li i {
+            color: var(--accent-gold);
+            margin-right: 10px;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card, .intro {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-quote">"O medo morre quando você enfrenta ele."</div>
+        <h1>Protocolo Quebra-Barreiras</h1>
+        <div class="subtitle">Treinamento de Elite - Semana 1</div>
+    </header>
+
+    <div class="container">
+        <!-- Introdução -->
+        <section class="intro">
+            <p><strong>General:</strong> Fábio, vamos transformar essa sua vontade em um Sistema de Treinamento de Elite. Nada de "tentar". Vamos jogar para ganhar.</p>
+            <p>O objetivo desta semana não é ficar milionário em 7 dias, é <strong>RETOMAR O CONTROLE DO PILOTO AUTOMÁTICO</strong>. Vamos destravar sua mente na marra.</p>
+        </section>
+
+        <!-- Cards de Desafio -->
+        <div class="grid">
+            
+            <!-- Desafio 1 -->
+            <div class="card">
+                <div class="icon-header">
+                    <div class="icon-box"><i class="fa-solid fa-khanda"></i></div>
+                    <div>
+                        <div class="hack-type">Bio-Hack</div>
+                        <h3>Batismo de Gelo</h3>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>A Regra:</strong> Todo dia, no final do banho. Comece com 30 segundos.</li>
+                    <li><strong>O Objetivo:</strong> Ensinar para o seu cérebro que VOCÊ manda no desconforto.</li>
+                </ul>
+                <div class="anchor-phrase">
+                    Grite: "EU ESTOU NO COMANDO!"
+                </div>
+            </div>
+
+            <!-- Desafio 2 -->
+            <div class="card">
+                <div class="icon-header">
+                    <div class="icon-box"><i class="fa-solid fa-brain"></i></div>
+                    <div>
+                        <div class="hack-type">Neuro-Hack</div>
+                        <h3>Universidade da Cozinha</h3>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>A Regra:</strong> Proibido música/rádio ao fazer salgado. Somente Audiobooks ou Podcasts de Negócios.</li>
+                    <li><strong>O Objetivo:</strong> Transformar tempo "morto" em Mestrado. Reprogramar o subconsciente.</li>
+                    <li><strong>Meta:</strong> 1 hora de conteúdo por dia.</li>
+                </ul>
+            </div>
+
+            <!-- Desafio 3 -->
+            <div class="card">
+                <div class="icon-header">
+                    <div class="icon-box"><i class="fa-solid fa-briefcase"></i></div>
+                    <div>
+                        <div class="hack-type">Money-Hack</div>
+                        <h3>O Espião de Negócios</h3>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>A Regra:</strong> Olhar de águia nas entregas do Santo Salgado. Procure UM erro (falta de Instagram, Google Meu Negócio, etc).</li>
+                    <li><strong>O Objetivo:</strong> Treinar o cérebro para enxergar oportunidades de consultoria.</li>
+                    <li><strong>Nível Hard:</strong> Comente o erro sutilmente com o dono (solte a isca).</li>
+                </ul>
+            </div>
+
+            <!-- Desafio 4 -->
+            <div class="card">
+                <div class="icon-header">
+                    <div class="icon-box"><i class="fa-solid fa-eye"></i></div>
+                    <div>
+                        <div class="hack-type">Social-Hack</div>
+                        <h3>O Olhar de Leão</h3>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>A Regra:</strong> Na rua ou treino, olhe nos olhos das pessoas e SORRIA primeiro.</li>
+                    <li><strong>O Objetivo:</strong> Transmitir poder, simpatia e prosperidade. O sorriso abre portas que a cara fechada tranca.</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- O Juramento -->
+    <footer class="oath-section">
+        <div class="oath-text">
+            <p>Fábio, a Dona Helena não criou filho para ser morno.</p>
+            <p>Se aceita o desafio, amanhã eu quero um <strong>Relatório de Campo</strong>:</p>
+        </div>
+
+        <div class="report-list">
+            <li><i class="fa-solid fa-check"></i> Como foi o gelo?</li>
+            <li><i class="fa-solid fa-check"></i> O que aprendeu ouvindo o áudio?</li>
+            <li><i class="fa-solid fa-check"></i> Qual 'erro' de negócio identificou na rua?</li>
+        </div>
+
+        <button id="btnNotify" class="btn-action" onclick="ativarProtocolo()">
+            <i class="fa-solid fa-rocket"></i> Aceitar Juramento & Ativar Alertas
+        </button>
+        
+        <p class="notification-info" id="notifyStatus">
+            Ative para receber o lembrete diário. Mantenha esta aba aberta no celular ou computador pela manhã.
+        </button>
+    </footer>
+
+    <script>
+        // Mensagens do Protocolo
+        const messages = [
+            "Dia 1: General Fábio, hora do Batismo de Gelo! EU ESTOU NO COMANDO! ⚔️",
+            "Dia 2: Universidade da Cozinha ativada. 1 hora de conteúdo de crescimento hoje! 🧠",
+            "Dia 3: Olhar de águia nas entregas: encontre pelo menos 1 oportunidade! 💼",
+            "Dia 4: Olhar de Leão na rua hoje. Sorria primeiro e transmita poder! 👁️",
+            "Dia 5: Relatório de campo pendente, General! Bora pra cima! 🚀"
+        ];
+
+        const btnNotify = document.getElementById('btnNotify');
+        const notifyStatus = document.getElementById('notifyStatus');
+
+        function ativarProtocolo() {
+            if (!("Notification" in window)) {
+                alert("Este navegador não suporta notificações de sistema.");
+                return;
+            }
+
+            Notification.requestPermission().then(permission => {
+                if (permission === "granted") {
+                    btnNotify.classList.add('active');
+                    btnNotify.innerHTML = '<i class="fa-solid fa-check"></i> Protocolo Ativado';
+                    notifyStatus.innerText = "Permissão concedida. Você receberá notificações enquanto o navegador estiver ativo.";
+                    
+                    // Salvar estado
+                    localStorage.setItem('protocoloAtivo', 'true');
+                    
+                    // Disparar notificação de teste/boas-vindas
+                    new Notification("PROTOCOLO INICIADO 🚀", {
+                        body: "Bem-vindo ao front, Fábio. O medo morre hoje.",
+                        icon: "https://cdn-icons-png.flaticon.com/512/2913/2913520.png" // Ícone genérico de espada/faca
+                    });
+
+                    iniciarMonitoramento();
+                } else {
+                    notifyStatus.innerText = "Permissão negada. Não poderemos enviar alertas.";
+                }
+            });
+        }
+
+        function iniciarMonitoramento() {
+            // Verifica a cada minuto se é hora do alerta (Simulação para 06:00 - 08:00)
+            setInterval(() => {
+                const now = new Date();
+                const hours = now.getHours();
+                const minutes = now.getMinutes();
+                
+                // Evita spam de notificação (verifica se já enviou hoje)
+                const lastSent = localStorage.getItem('lastNotificationDate');
+                const today = now.toDateString();
+
+                if (lastSent !== today) {
+                    // Configurado para enviar se for entre 6h e 8h da manhã
+                    // Para teste, remova a restrição de hora ou mude para o horário atual
+                    if (hours >= 6 && hours <= 8) {
+                        dispararNotificacaoDoDia();
+                    }
+                }
+            }, 60000); // Checa a cada 60 segundos
+        }
+
+        function dispararNotificacaoDoDia() {
+            const now = new Date();
+            // Pega um índice baseado no dia da semana (0-6) para rotacionar as mensagens
+            const dayIndex = now.getDay() % messages.length;
+            
+            new Notification("LEMBRETE: PROTOCOLO FABIO", {
+                body: messages[dayIndex],
+                requireInteraction: true, // Mantém a notificação na tela
+                icon: "https://cdn-icons-png.flaticon.com/512/1067/1067357.png" // Ícone foguete
+            });
+
+            // Marca que hoje já foi enviado
+            localStorage.setItem('lastNotificationDate', now.toDateString());
+        }
+
+        // Verifica status ao carregar página
+        window.onload = function() {
+            if (localStorage.getItem('protocoloAtivo') === 'true' && Notification.permission === "granted") {
+                btnNotify.classList.add('active');
+                btnNotify.innerHTML = '<i class="fa-solid fa-check"></i> Protocolo Ativo';
+                iniciarMonitoramento();
+            }
+        }
+    </script>
+</body>
+</html>
+
